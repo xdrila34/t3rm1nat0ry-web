@@ -2,7 +2,6 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
-import Testimonials from '@/components/Testimonials';
 import AboutMe from '@/components/AboutMe';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -13,7 +12,6 @@ const Index = () => (
     <Hero />
     <Services />
     <Portfolio />
-    <Testimonials />
     <AboutMe />
     <Contact />
     <Footer />
