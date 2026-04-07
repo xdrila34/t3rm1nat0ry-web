@@ -8,12 +8,12 @@ const faqs = [
   {
     question: "What services do you offer?",
     answer: "I provide custom Twitch graphics including logos, panels, banners, overlays, and full branding kits tailored for streamers.",
-    image: "/src/assets/faq/1.jpg",
+    image: "/faq/1.jpg",
   },
   {
     question: "How does the design process work?",
     answer: "After you contact me, we discuss your vision and requirements. I provide mockups for your review, and once approved, deliver the final assets in high quality formats.",
-    image: "/src/assets/faq/2.jpg",
+    image: "/faq/2.jpg",
   },
   {
     question: "What can I expect in the work?",
@@ -25,17 +25,17 @@ const faqs = [
         <li>Branding kit summary (fonts, colors, iconography)</li>
       </ul>
     ),
-    image: "/src/assets/faq/3.jpg",
+    image: "/faq/3.jpg",
   },
   {
     question: "How long does it take?",
     answer: "Most projects are completed within 3-6 hours, depending on how booked I am.",
-    image: "/src/assets/faq/4.jpg",
+    image: "/faq/4.jpg",
   },
   {
     question: "How do I get started?",
     answer: "Simply use the contact form or reach out via social media. I’ll respond promptly to discuss your project!",
-    image: "/src/assets/faq/5.jpg",
+    image: "/faq/5.jpg",
   },
   {
     question: "What are your prices?",
@@ -44,7 +44,7 @@ const faqs = [
         Prices don&apos;t matter that much. No matter the payment, I will try my best to do the work and to make the client (you) happy. $25-40 is a rough estimate on the value of the work.
       </span>
     ),
-    image: "/src/assets/faq/6.jpg",
+    image: "/faq/6.jpg",
   },
 ];
 
@@ -67,7 +67,7 @@ const FAQ = () => {
           <CardContent className="p-0">
             <div className="hidden md:grid md:grid-cols-2">
               <div className="flex flex-col justify-center min-h-[400px] border-r border-border">
-                <Accordion type="single" value={open} onValueChange={v => setOpen(v)} collapsible className="divide-y divide-border">
+                <Accordion type="single" value={open} onValueChange={v => setOpen(v || faqs[0].question)} className="divide-y divide-border">
                   {faqs.map((faq, i) => (
                     <AccordionItem value={faq.question} key={i}>
                       <AccordionTrigger className="text-lg font-semibold text-foreground px-6 py-5">
@@ -81,12 +81,12 @@ const FAQ = () => {
                 </Accordion>
               </div>
               <div className="flex flex-col items-center justify-center min-h-[400px] w-full p-8">
-                <img src={currentFaq.image} alt="Preview" className="w-full h-[320px] rounded-2xl shadow-xl object-cover" />
+                <img src={currentFaq.image.startsWith('/faq/') ? currentFaq.image : `/faq/${currentFaq.image}`} alt="Preview" className="w-full h-[320px] rounded-2xl shadow-xl object-cover" />
               </div>
             </div>
             {/* Mobile fallback: stack vertically */}
             <div className="md:hidden flex flex-col">
-              <Accordion type="single" value={open} onValueChange={v => setOpen(v)} collapsible className="divide-y divide-border">
+              <Accordion type="single" value={open} onValueChange={v => setOpen(v || faqs[0].question)} className="divide-y divide-border">
                 {faqs.map((faq, i) => (
                   <AccordionItem value={faq.question} key={i}>
                     <AccordionTrigger className="text-lg font-semibold text-foreground px-6 py-5">
@@ -95,7 +95,7 @@ const FAQ = () => {
                     <AccordionContent className="px-6 pb-5 text-muted-foreground">
                       {faq.answer}
                       <div className="mt-6 flex flex-col items-center">
-                        <img src={faq.image} alt="Preview" className="w-full h-[220px] rounded-2xl shadow-xl object-cover" />
+                        <img src={faq.image.startsWith('/faq/') ? faq.image : `/faq/${faq.image}`} alt="Preview" className="w-full h-[220px] rounded-2xl shadow-xl object-cover" />
                       </div>
                     </AccordionContent>
                   </AccordionItem>
