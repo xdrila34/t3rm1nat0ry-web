@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: '', twitch: '', budget: '', type: '', message: '' });
+  const [form, setForm] = useState({ name: '', twitch: '', budget: '', type: '', contact: '', message: '' });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,6 +101,17 @@ const Contact = () => {
                   <option value="full">Full Branding Kit</option>
                 </select>
               </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-1.5">Contact Info (Email or Discord)</label>
+              <input
+                required
+                name="contact"
+                value={form.contact}
+                onChange={e => setForm({ ...form, contact: e.target.value })}
+                className="w-full bg-secondary/50 border border-border rounded-lg px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                placeholder="your@email.com or Discord#0000"
+              />
             </div>
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">Message</label>

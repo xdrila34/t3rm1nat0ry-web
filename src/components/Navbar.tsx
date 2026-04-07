@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import logo from '@/assets/logo.png';
 
-const navLinks = ['Home', 'Services', 'Portfolio', 'About', 'Contact'];
+const navLinks = ['Home', 'Services', 'Portfolio', 'About', 'FAQ', 'Contact'];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -14,7 +14,12 @@ const Navbar = () => {
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
+    // Special case for About -> about, FAQ -> faq, others lowercase
+    let sectionId = id.toLowerCase();
+    if (id === 'About') sectionId = 'about';
+    if (id === 'FAQ') sectionId = 'faq';
+    if (id === 'Home') sectionId = 'root';
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     setMobileOpen(false);
   };
 
