@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
 
 const faqs = [
   {
@@ -40,9 +41,89 @@ const faqs = [
   {
     question: "What are your prices?",
     answer: (
-      <span>
-        Prices don&apos;t matter that much. No matter the payment, I will try my best to do the work and to make the client (you) happy. $25-40 is a rough estimate on the value of the work.
-      </span>
+      <TooltipProvider>
+        <ul className="list-disc pl-5 space-y-1">
+          <li><b>$10</b> —
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">Logo</span>
+              </TooltipTrigger>
+              <TooltipContent>1080x1080</TooltipContent>
+            </Tooltip>
+            ,
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">"Wallpaper"</span>
+              </TooltipTrigger>
+              <TooltipContent>1920x1080</TooltipContent>
+            </Tooltip>
+          </li>
+          <li><b>$20</b> —
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">Logo</span>
+              </TooltipTrigger>
+              <TooltipContent>1080x1080</TooltipContent>
+            </Tooltip>
+            ,
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">"Wallpaper"</span>
+              </TooltipTrigger>
+              <TooltipContent>1920x1080</TooltipContent>
+            </Tooltip>
+            , Different color schemes and extras
+          </li>
+          <li><b>$30</b> —
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">Logo</span>
+              </TooltipTrigger>
+              <TooltipContent>1080x1080</TooltipContent>
+            </Tooltip>
+            ,
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">"Wallpaper"</span>
+              </TooltipTrigger>
+              <TooltipContent>1920x1080</TooltipContent>
+            </Tooltip>
+            , about panels (&gt;10), Just Chatting/Starting Soon/BRB/Ending Soon screen
+          </li>
+          <li><b>$40</b> —
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">Logo</span>
+              </TooltipTrigger>
+              <TooltipContent>1080x1080</TooltipContent>
+            </Tooltip>
+            ,
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">"Wallpaper"</span>
+              </TooltipTrigger>
+              <TooltipContent>1920x1080</TooltipContent>
+            </Tooltip>
+            , about panels (no limit), Just Chatting/Starting Soon/BRB/Ending Soon screen, sub badges, channel point icons
+          </li>
+          <li><b>$50</b> —
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">Logo</span>
+              </TooltipTrigger>
+              <TooltipContent>1080x1080</TooltipContent>
+            </Tooltip>
+            ,
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="underline decoration-dotted mx-1">"Wallpaper"</span>
+              </TooltipTrigger>
+              <TooltipContent>1920x1080</TooltipContent>
+            </Tooltip>
+            , about panels (no limit), Just Chatting/Starting Soon/BRB/Ending Soon screen, sub badges, channel point icons, custom emotes
+          </li>
+        </ul>
+      </TooltipProvider>
     ),
     image: "/faq/6.jpg",
   },
@@ -54,7 +135,7 @@ const FAQ = () => {
   const currentFaq = faqs.find(f => f.question === open) || faqs[0];
 
   return (
-    <section id="faq" className="py-24 px-4">
+    <section id="faq" className="py-24 px-4" style={{ pointerEvents: 'none' }}>
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <span className="text-primary text-sm font-medium uppercase tracking-wider">FAQ</span>
@@ -67,13 +148,13 @@ const FAQ = () => {
           <CardContent className="p-0">
             <div className="hidden md:grid md:grid-cols-2">
               <div className="flex flex-col justify-center min-h-[400px] border-r border-border">
-                <Accordion type="single" value={open} onValueChange={v => setOpen(v || faqs[0].question)} className="divide-y divide-border">
+                <Accordion type="single" value={open} onValueChange={v => setOpen(v || faqs[0].question)} className="divide-y divide-border" style={{ pointerEvents: 'auto' }}>
                   {faqs.map((faq, i) => (
                     <AccordionItem value={faq.question} key={i}>
-                      <AccordionTrigger className="text-lg font-semibold text-foreground px-6 py-5">
+                      <AccordionTrigger className="text-lg font-semibold text-foreground px-6 py-5" style={{ pointerEvents: 'auto' }}>
                         {faq.question}
                       </AccordionTrigger>
-                      <AccordionContent className="px-6 pb-5 text-muted-foreground">
+                      <AccordionContent className="px-6 pb-5 text-muted-foreground" style={{ pointerEvents: 'auto' }}>
                         {faq.answer}
                       </AccordionContent>
                     </AccordionItem>
@@ -81,7 +162,7 @@ const FAQ = () => {
                 </Accordion>
               </div>
               <div className="flex flex-col items-center justify-center min-h-[400px] w-full p-8">
-                <img src={currentFaq.image.startsWith('/faq/') ? currentFaq.image : `/faq/${currentFaq.image}`} alt="Preview" className="w-full h-[320px] rounded-2xl shadow-xl object-cover" />
+                <img src={currentFaq.image.startsWith('/faq/') ? currentFaq.image : `/faq/${currentFaq.image}`} alt="Preview" className="w-full h-[320px] rounded-2xl shadow-xl object-cover" style={{ pointerEvents: 'auto' }} />
               </div>
             </div>
             {/* Mobile fallback: stack vertically */}
@@ -95,7 +176,7 @@ const FAQ = () => {
                     <AccordionContent className="px-6 pb-5 text-muted-foreground">
                       {faq.answer}
                       <div className="mt-6 flex flex-col items-center">
-                        <img src={faq.image.startsWith('/faq/') ? faq.image : `/faq/${faq.image}`} alt="Preview" className="w-full h-[220px] rounded-2xl shadow-xl object-cover" />
+                        <img src={faq.image.startsWith('/faq/') ? faq.image : `/faq/${faq.image}`} alt="Preview" className="w-full h-[220px] rounded-2xl shadow-xl object-cover" style={{ pointerEvents: 'auto' }} />
                       </div>
                     </AccordionContent>
                   </AccordionItem>
