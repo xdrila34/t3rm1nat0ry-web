@@ -1,10 +1,21 @@
+import { existsSync } from "node:fs";
 import { defineConfig } from "@playwright/test";
 
+const preinstalledShell = "/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell";
+
 export default defineConfig({
-  // Add your custom Playwright configuration overrides here
-  // Example:
-  // timeout: 60000,
-  // use: {
-  //   baseURL: 'http://localhost:3000',
-  // },
+  testDir: "./e2e",
+  timeout: 45000,
+  use: {
+    baseURL: "http://localhost:3000",
+    launchOptions: {
+      ...(existsSync(preinstalledShell) ? { executablePath: preinstalledShell } : {}),
+      args: [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+      ],
+    },
+  },
 });

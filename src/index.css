@@ -2,146 +2,487 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+/* ==========================================================================
+   1. VARIABLES & THEME TOKENS
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
 
-@layer base {
+  /* Core neutral surfaces */
+  --surface-white: #ffffff;
+  --surface-gray: #f5f5f7;
+  --surface-black: #000000;
+  --surface-near-black: #1d1d1f;
+
+  /* Adaptive tokens (2D mode light default) */
+  --surface-primary: #ffffff;
+  --surface-secondary: #f5f5f7;
+  --surface-elevated: #ffffff;
+  --surface-card-muted: #f5f5f7;
+
+  /* Ink & contrast-safe secondary text (WCAG AA) */
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #515154;
+  --ink-tertiary: #6e6e73;
+
+  /* Brand accent derived from T3RM1NAT0Ry identity */
+  --accent: #7525e0;
+  --accent-hover: #641ac7;
+  --accent-ink: #6a1fd1;
+  --accent-soft: rgba(117, 37, 224, 0.1);
+
+  /* Nav & hairlines */
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.9);
+  --nav-border: rgba(0, 0, 0, 0.08);
+  --border-hairline: rgba(0, 0, 0, 0.1);
+
+  /* Geometry & shadows */
+  --radius-card: 24px;
+  --radius-bento: 28px;
+  --radius-pill: 980px;
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.12);
+  --shadow-hover: 0 28px 72px rgba(0, 0, 0, 0.16);
+
+  /* Motion */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 0.95s;
+  --duration-ui: 0.22s;
+
+  /* Spacing rhythm */
+  --section-pad: clamp(5rem, 10vw, 9rem);
+  --container-max: 1160px;
+
+  /* Cursor spotlight CSS variables updated by ScrollController */
+  --mx: 50vw;
+  --my: 35vh;
+  --spot-opacity: 0;
+}
+
+@media (prefers-color-scheme: dark) {
   :root {
-    --background: 264 30% 6%;
-    --foreground: 0 0% 95%;
+    --surface-primary: #161618;
+    --surface-secondary: #0d0d0f;
+    --surface-elevated: #1c1c1f;
+    --surface-card-muted: #1d1d1f;
 
-    --card: 264 25% 10%;
-    --card-foreground: 0 0% 95%;
+    --ink-primary: #f5f5f7;
+    --ink-secondary: #a1a1a6;
+    --ink-tertiary: #86868b;
 
-    --popover: 264 25% 10%;
-    --popover-foreground: 0 0% 95%;
+    --accent: #8238ec;
+    --accent-hover: #924ef2;
+    --accent-ink: #b282ff;
+    --accent-soft: rgba(130, 56, 236, 0.16);
 
-    --primary: 264 100% 64%;
-    --primary-foreground: 0 0% 100%;
+    --nav-bg: rgba(8, 8, 12, 0.78);
+    --nav-bg-scrolled: rgba(18, 18, 22, 0.9);
+    --nav-border: rgba(255, 255, 255, 0.12);
+    --border-hairline: rgba(255, 255, 255, 0.12);
 
-    --secondary: 264 20% 16%;
-    --secondary-foreground: 0 0% 90%;
-
-    --muted: 264 15% 14%;
-    --muted-foreground: 264 10% 55%;
-
-    --accent: 300 100% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 264 20% 18%;
-    --input: 264 20% 18%;
-    --ring: 264 100% 64%;
-
-    --radius: 0.5rem;
-
-    --neon-purple: 264 100% 64%;
-    --neon-magenta: 300 100% 60%;
-    --twitch-dark: 264 30% 6%;
-    --twitch-surface: 264 25% 10%;
-    --twitch-hover: 264 20% 16%;
-    --twitch-border: 264 20% 20%;
-    --glow-purple: 0 0 20px hsl(264 100% 64% / 0.4);
-    --glow-magenta: 0 0 20px hsl(300 100% 60% / 0.3);
+    --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 28px 72px rgba(0, 0, 0, 0.6);
   }
 }
 
+/* 3D Fly-Through Studio Theme (layered cleanly over fixed WebGL canvas; no backdrop-filter) */
+.mode-3d {
+  --surface-primary: rgba(12, 10, 20, 0.84);
+  --surface-secondary: rgba(16, 13, 26, 0.86);
+  --surface-elevated: rgba(19, 16, 30, 0.88);
+  --surface-card-muted: rgba(24, 20, 38, 0.9);
+
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #b8b8c4;
+  --ink-tertiary: #8e8e9b;
+
+  --accent: #8238ec;
+  --accent-hover: #924ef2;
+  --accent-ink: #b282ff;
+  --accent-soft: rgba(130, 56, 236, 0.2);
+
+  --nav-bg: rgba(8, 6, 14, 0.82);
+  --nav-bg-scrolled: rgba(8, 6, 14, 0.94);
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --border-hairline: rgba(255, 255, 255, 0.12);
+
+  --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 32px 84px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   2. BASE TYPOGRAPHY & ACCESSIBILITY
+   ========================================================================== */
 @layer base {
   * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sans;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    border-color: var(--border-hairline);
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: #05030b;
+    color: var(--ink-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 400;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-@layer utilities {
-  .neon-glow {
-    box-shadow: 0 0 15px hsl(264 100% 64% / 0.4), 0 0 45px hsl(264 100% 64% / 0.15);
+/* ==========================================================================
+   3. 2D FALLBACK BACKDROP & 3D STATION RUNWAYS
+   ========================================================================== */
+.fallback-2d-backdrop {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(130, 56, 236, 0.18), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 80% 60%, rgba(117, 37, 224, 0.1), transparent 70%),
+    #07050e;
+}
+
+@media (min-width: 1024px) {
+  .mode-3d .station-3d-section {
+    min-height: var(--station-vh, 100vh);
   }
 
-  .neon-glow-text {
-    text-shadow: 0 0 20px hsl(264 100% 64% / 0.5), 0 0 40px hsl(264 100% 64% / 0.2);
-  }
-
-  .neon-border {
-    border: 1px solid hsl(264 100% 64% / 0.3);
-    box-shadow: inset 0 0 20px hsl(264 100% 64% / 0.05), 0 0 15px hsl(264 100% 64% / 0.1);
-  }
-
-  .gradient-purple {
-    background: linear-gradient(135deg, hsl(264 100% 64%), hsl(300 100% 60%));
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, hsl(264 100% 64%), hsl(300 100% 60%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .glass-card {
-    background: hsl(264 25% 10% / 0.6);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(264 20% 20% / 0.5);
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulseGlow 3s ease-in-out infinite;
-  }
-
-  .animate-shimmer {
-    animation: shimmer 3s linear infinite;
-    background-size: 200% 100%;
+  .mode-3d .station-sticky-frame {
+    position: sticky;
+    top: 52px;
+    min-height: calc(100vh - 52px);
+    padding-block: 1.25rem;
   }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+@media (max-width: 1023px) {
+  .mode-3d .station-3d-section {
+    min-height: 100svh;
+    padding-block: 4.5rem;
+  }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 15px hsl(264 100% 64% / 0.3); }
-  50% { box-shadow: 0 0 30px hsl(264 100% 64% / 0.6), 0 0 60px hsl(264 100% 64% / 0.2); }
+/* Subtle dark atmospheric scrim behind text in 3D mode for consistent WCAG AA contrast */
+.mode-3d .scrim-readable {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(6, 4, 13, 0.86) 0%,
+    rgba(6, 4, 13, 0.58) 65%,
+    transparent 100%
+  );
+  border-radius: 32px;
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+/* ==========================================================================
+   4. CURSOR SPOTLIGHT & CARD BORDER GLOW (Desktop fine pointer only)
+   ========================================================================== */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    620px circle at var(--mx, 50vw) var(--my, 35vh),
+    rgba(146, 78, 242, 0.11) 0%,
+    rgba(117, 37, 224, 0.04) 42%,
+    transparent 72%
+  );
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+@media (hover: hover) and (pointer: fine) {
+  .card-tilt-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: radial-gradient(
+      280px circle at var(--cmx, -999px) var(--cmy, -999px),
+      rgba(178, 130, 255, 0.55),
+      transparent 65%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .card-tilt-surface:hover::after {
+    opacity: 1;
+  }
+
+  .tilt-depth-mid {
+    transform: translateZ(18px);
+  }
+
+  .tilt-depth-high {
+    transform: translateZ(28px);
+  }
 }
 
-.fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+/* ==========================================================================
+   5. NAVIGATION, BUTTONS & TYPOGRAPHY
+   ========================================================================== */
+.apple-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 52px;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--duration-ui) var(--ease-apple),
+              border-color var(--duration-ui) var(--ease-apple);
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
+.mode-2d .apple-nav {
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
 }
-::-webkit-scrollbar-track {
-  background: hsl(264 30% 6%);
+
+.apple-nav--scrolled {
+  background-color: var(--nav-bg-scrolled);
+  border-bottom-color: var(--nav-border);
 }
-::-webkit-scrollbar-thumb {
-  background: hsl(264 20% 20%);
-  border-radius: 4px;
+
+.apple-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(264 100% 64% / 0.5);
+
+.apple-narrow {
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.btn-apple-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 12px 22px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-ui) var(--ease-apple),
+              filter var(--duration-ui) var(--ease-apple);
+}
+
+.btn-apple-primary:hover {
+  background-color: var(--accent-hover);
+  filter: brightness(1.06);
+}
+
+.btn-apple-primary--compact {
+  font-size: 13px;
+  padding: 7px 14px;
+}
+
+.link-apple-chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--duration-ui) var(--ease-apple);
+}
+
+.link-apple-chevron .chevron {
+  display: inline-block;
+  transition: transform var(--duration-ui) var(--ease-decelerate);
+}
+
+.link-apple-chevron:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link-apple-chevron:hover .chevron {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   6. ALTERNATING 2D BANDS & SHARED TYPE SCALE
+   ========================================================================== */
+.band-section {
+  padding-block: var(--section-pad);
+}
+
+.band-dark {
+  background-color: var(--surface-black);
+  color: #f5f5f7;
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #a1a1a6;
+  --ink-tertiary: #86868b;
+  --accent-ink: #b282ff;
+  --border-hairline: rgba(255, 255, 255, 0.14);
+}
+
+.band-white {
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+}
+
+.band-gray {
+  background-color: var(--surface-secondary);
+  color: var(--ink-primary);
+}
+
+.hero-headline {
+  font-size: clamp(2.65rem, 6.8vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.statement-headline {
+  font-size: clamp(2rem, 4.8vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.section-headline {
+  font-size: clamp(1.9rem, 4vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section-subhead {
+  font-size: clamp(1.06rem, 1.65vw, 1.38rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ink-secondary);
+}
+
+.accent-phrase {
+  background: linear-gradient(120deg, #f5f5f7 0%, #c8a2ff 48%, #8f4aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sticky-story-aside {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .sticky-story-aside {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+  }
+}
+
+/* ==========================================================================
+   7. PROGRESSIVE SCROLL REVEAL (.js GATED) & WORD SPLIT MASKS
+   ========================================================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-reveal) var(--ease-decelerate),
+              transform var(--duration-reveal) var(--ease-decelerate);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.js .split-word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 0.85s var(--ease-decelerate),
+              opacity 0.65s var(--ease-decelerate);
+  will-change: transform, opacity;
+}
+
+.js .is-visible .split-word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mobile-drawer-enter {
+  animation: mobileMenuIn 0.28s var(--ease-decelerate) both;
+}
+
+@keyframes mobileMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   8. REDUCED MOTION SAFEGUARD
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal,
+  .js .split-word-inner,
+  .mobile-drawer-enter {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cursor-spotlight,
+  .card-tilt-surface::after {
+    display: none !important;
+  }
+
+  .link-apple-chevron:hover .chevron {
+    transform: none !important;
+  }
 }

@@ -44,6 +44,31 @@ import porterdubSocials from '@/assets/projects/porter/SOCIALS.jpg';
 import porterdubSteam from '@/assets/projects/porter/STEAM.jpg';
 import porterdubMaincard from '@/assets/projects/porter/maincard.jpg';
 
+// TACTICAL TOPO PACK
+import topoTwitch from '@/assets/projects/folder2/twitch.png';
+import topoDiscord from '@/assets/projects/folder2/discord.png';
+import topoDonate from '@/assets/projects/folder2/donate.png';
+import topoTiktok from '@/assets/projects/folder2/tiktok.png';
+import topoYoutube from '@/assets/projects/folder2/youtube.png';
+import topoBlank from '@/assets/projects/folder2/blank.png';
+
+// BLAKKGHOST
+import blakkBanner from '@/assets/projects/blakkghost/banner.jpg';
+import blakkPfp from '@/assets/projects/blakkghost/PFP.jpg';
+import blakkLogo from '@/assets/projects/blakkghost/blakkghost.png';
+import blakkAbout from '@/assets/projects/blakkghost/panels/ABOUTME.png';
+import blakkDiscord from '@/assets/projects/blakkghost/panels/DISCORD.png';
+import blakkDonate from '@/assets/projects/blakkghost/panels/DONATE.png';
+import blakkInstagram from '@/assets/projects/blakkghost/panels/INSTAGRAM.png';
+import blakkRules from '@/assets/projects/blakkghost/panels/RULES.png';
+import blakkTiktok from '@/assets/projects/blakkghost/panels/TIKTOK.png';
+import blakkTrade from '@/assets/projects/blakkghost/panels/TRADELINK.png';
+import blakkTwitter from '@/assets/projects/blakkghost/panels/TWITTER.png';
+import blakkVodYoutube from '@/assets/projects/blakkghost/panels/VODYOUTUBE.png';
+import blakkBlank from '@/assets/projects/blakkghost/panels/blank.png';
+import blakkSocials from '@/assets/projects/blakkghost/streaming/SOCIALS.png';
+import blakkWebcam from '@/assets/projects/blakkghost/streaming/WEBCAM.png';
+
 export interface PanelImage {
   label: string;
   src: string;
@@ -56,8 +81,10 @@ export interface Project {
   avatar: string;
   logo: string;
   color: string;
+  subtitle?: string;
   maincard?: string;
   panels: PanelImage[];
+  extras?: PanelImage[];
 }
 
 export const projects: Project[] = [
@@ -79,6 +106,70 @@ export const projects: Project[] = [
       { label: 'Trade', src: celestialTrade },
       { label: 'Twitter', src: celestialTwitter },
       { label: 'YouTube', src: celestialYoutube },
+    ],
+  },
+  {
+    id: 'blakkghost',
+    name: 'BLAKKGHOST',
+    banner: blakkBanner,
+    avatar: blakkPfp,
+    logo: blakkLogo,
+    color: '#e5e7eb',
+    subtitle: 'Full channel branding — Ghost Logo, 10 Panels, Webcam Frame & Banner',
+    panels: [
+      { label: 'About Me', src: blakkAbout },
+      { label: 'Discord', src: blakkDiscord },
+      { label: 'Donate', src: blakkDonate },
+      { label: 'Instagram', src: blakkInstagram },
+      { label: 'Rules', src: blakkRules },
+      { label: 'TikTok', src: blakkTiktok },
+      { label: 'Trade Link', src: blakkTrade },
+      { label: 'Twitter', src: blakkTwitter },
+      { label: 'VOD YouTube', src: blakkVodYoutube },
+      { label: 'Blank Template', src: blakkBlank },
+    ],
+    extras: [
+      { label: 'Webcam Overlay', src: blakkWebcam },
+      { label: 'Socials Bar', src: blakkSocials },
+    ],
+  },
+  {
+    id: 'avingerr',
+    name: 'AVINGERR',
+    banner: '/assets/aistudio/banner_f9c35ab7.jpg',
+    avatar: '/assets/aistudio/sticker_9c862930.png',
+    logo: '/assets/aistudio/sticker_9c862930.png',
+    color: '#a1a1aa',
+    subtitle: 'Custom Mascot Kit — Crushed Paper Panels, Sticker Mascot & Channel Banner',
+    panels: [
+      { label: 'About', src: '/assets/aistudio/about_c8201fe9.png' },
+      { label: 'Discord', src: '/assets/aistudio/discord_b415690c.png' },
+      { label: 'Donations', src: '/assets/aistudio/donations_395cd84e.png' },
+      { label: 'PC / Setup', src: '/assets/aistudio/pc_98018d58.png' },
+      { label: 'Rules', src: '/assets/aistudio/rules_b09c4225.png' },
+      { label: 'YouTube', src: '/assets/aistudio/youtube_3f60615c.png' },
+      { label: 'Blank Panel', src: '/assets/aistudio/panel_bbf8f207.png' },
+    ],
+    extras: [
+      { label: 'Channel Background', src: '/assets/aistudio/bcg_1e2eacfe.png' },
+      { label: 'Paper Texture Backdrop', src: '/assets/aistudio/paper_d57861e4.jpg' },
+    ],
+  },
+  {
+    id: 'tactical-topo',
+    name: 'TACTICAL TOPO',
+    banner: topoTwitch,
+    avatar: topoDiscord,
+    logo: topoTwitch,
+    color: '#d4d4d8',
+    subtitle: 'Custom Panel Suite — 6 Topographic CS Operator Channel Panels',
+    panels: [
+      { label: 'Twitch', src: topoTwitch },
+      { label: 'Discord', src: topoDiscord },
+      { label: 'Donate', src: topoDonate },
+      { label: 'TikTok', src: topoTiktok },
+      { label: 'YouTube', src: topoYoutube },
+      { label: 'Blank Template', src: topoBlank },
     ],
   },
   {
